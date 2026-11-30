@@ -208,7 +208,10 @@ func mainMenu(ctx context.Context, app *authlyx.AuthlyX, notice string) (string,
 		features, featureErr := app.GetFeatures(ctx)
 		metadata, metadataErr := app.GetAllMetadata(ctx)
 		title("Features and metadata")
-		if err = errors.Join(featureErr, metadataErr); err == nil {
+		if err = featureErr; err == nil {
+			err = metadataErr
+		}
+		if err == nil {
 			showList("Features", features.Data["features"], "No features on this plan.")
 			fmt.Println()
 			showList("Metadata", metadata.Data["metadata"], "No metadata.")

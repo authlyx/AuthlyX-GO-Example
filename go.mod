@@ -1,6 +1,6 @@
 module authlyx-go-example
 
-go 1.23
+go 1.18
 
 require github.com/authlyx/sdk-go/v3 v3.0.0
 

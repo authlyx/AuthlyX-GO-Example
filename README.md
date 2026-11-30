@@ -7,7 +7,7 @@ Full documentation: https://docs.authlyx.dev
 ## Requirements
 
 - Windows
-- Go 1.23 or newer
+- Go 1.18 or newer
 
 ## Run the example
 

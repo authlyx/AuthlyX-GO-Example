@@ -1,4 +1,4 @@
-// AuthlyX Go SDK Version 3.0 BETA
+// AuthlyX Go SDK Version 3.1
 package authlyx
 
 import (
@@ -530,8 +530,16 @@ func (c *AuthlyX) request(ctx context.Context, path, body string, auth, retry bo
 	}
 	budget, cancel := context.WithTimeout(ctx, c.o.RequestBudget)
 	defer cancel()
-	goCancel := context.AfterFunc(c.life, cancel)
-	defer goCancel()
+	stop := make(chan struct{})
+	defer close(stop)
+	go func() {
+		select {
+		case <-c.life.Done():
+			cancel()
+		case <-budget.Done():
+		case <-stop:
+		}
+	}()
 	var last error
 	for attempt := 0; attempt < 3; attempt++ {
 		nonce := hex.EncodeToString(random(24))
